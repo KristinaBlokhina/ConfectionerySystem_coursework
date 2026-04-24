@@ -1,0 +1,30 @@
+<Window x:Class="ConfectionerySystem.WpfClient.StatusDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Зміна статусу" 
+        Height="200" Width="300"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <Label Content="Виберіть новий статус:" Grid.Row="0" FontWeight="Bold"/>
+        <ComboBox x:Name="CmbStatus" Grid.Row="1" Height="30" Margin="0,0,0,20">
+            <ComboBoxItem Content="Нове"/>
+            <ComboBoxItem Content="Підтверджено"/>
+            <ComboBoxItem Content="Готується"/>
+            <ComboBoxItem Content="Готове"/>
+            <ComboBoxItem Content="Доставлено"/>
+            <ComboBoxItem Content="Скасовано"/>
+        </ComboBox>
+        
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Зберегти" Width="80" Height="30" Click="BtnSave_Click" Margin="0,0,10,0"/>
+            <Button Content="Скасувати" Width="80" Height="30" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

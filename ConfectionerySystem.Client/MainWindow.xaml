@@ -1,0 +1,66 @@
+﻿<Window x:Class="ConfectionerySystem.WpfClient.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Кондитерська майстерня" 
+        Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0"
+                   Text="🍰 Кондитерська майстерня - Система управління"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+        
+        <!-- Кнопки навігації -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Button x:Name="BtnClients" Content="📋 Клієнти" Width="100" Height="35" 
+                    Click="BtnClients_Click" Margin="0,0,10,0"/>
+            <Button x:Name="BtnDesserts" Content="🍰 Десерти" Width="100" Height="35" 
+                    Click="BtnDesserts_Click" Margin="0,0,10,0"/>
+            <Button x:Name="BtnOrders" Content="📦 Замовлення" Width="100" Height="35" 
+                    Click="BtnOrders_Click" Margin="0,0,10,0"/>
+            <Button x:Name="BtnNewOrder" Content="➕ Нове замовлення" Width="130" Height="35" 
+                    Background="#27AE60" Foreground="White" FontWeight="Bold"
+                    Click="BtnNewOrder_Click" Margin="0,0,10,0"/>
+            <Button x:Name="BtnDelete" Content="🗑 Видалити" Width="100" Height="35" 
+                    Background="#E74C3C" Foreground="White" FontWeight="Bold"
+                    Click="BtnDelete_Click" IsEnabled="False"/>
+        </StackPanel>
+        
+        <!-- Таблиця даних -->
+        <DataGrid x:Name="DataGrid" Grid.Row="2" AutoGenerateColumns="True" 
+                  Margin="0,0,0,10" CanUserAddRows="False" IsReadOnly="True"
+                  SelectionChanged="DataGrid_SelectionChanged"/>
+        
+        <!-- Панель дій -->
+        <Border Grid.Row="3" BorderBrush="#BDC3C7" BorderThickness="1" Padding="10" Margin="0,5">
+            <StackPanel>
+                <TextBlock Text="Дії з вибраним елементом:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="BtnChangeStatus" Content="📝 Змінити статус" Width="130" Height="30"
+                            Click="BtnChangeStatus_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <Button x:Name="BtnAddPayment" Content="💰 Додати оплату" Width="130" Height="30"
+                            Click="BtnAddPayment_Click" Margin="0,0,10,0" IsEnabled="False"/>
+                    <TextBlock x:Name="TxtOrderInfo" Text="" VerticalAlignment="Center" Foreground="Gray" Margin="10,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <!-- Статус бар -->
+        <StatusBar Grid.Row="4">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Готово"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

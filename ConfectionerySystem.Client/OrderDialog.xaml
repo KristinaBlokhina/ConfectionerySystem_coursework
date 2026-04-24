@@ -1,0 +1,33 @@
+<Window x:Class="ConfectionerySystem.WpfClient.OrderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Нове замовлення"
+        Height="350" Width="500"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <Label Grid.Row="0" Content="Клієнт:" FontWeight="Bold"/>
+        <ComboBox x:Name="CmbClients" Grid.Row="1" DisplayMemberPath="FullName" Height="30" Margin="0,0,0,10"/>
+        
+        <Label Grid.Row="2" Content="Дата доставки:" FontWeight="Bold"/>
+        <DatePicker x:Name="DpDeliveryDate" Grid.Row="3" Height="30" Margin="0,0,0,10"/>
+        
+        <Label Grid.Row="4" Content="Коментар:" FontWeight="Bold"/>
+        <TextBox x:Name="TxtComment" Grid.Row="5" Height="60" TextWrapping="Wrap" Margin="0,0,0,10"/>
+        
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <Button x:Name="BtnCreate" Content="Створити" Width="100" Height="35" 
+                    Background="#27AE60" Foreground="White" Click="BtnCreate_Click" Margin="0,0,10,0"/>
+            <Button x:Name="BtnCancel" Content="Скасувати" Width="100" Height="35" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
